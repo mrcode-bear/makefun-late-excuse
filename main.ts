@@ -1,12 +1,26 @@
-// Funniest One-Line Excuse for Being Late
-// Entry for make.fun bounty u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab.
-// Writes exactly one text (at most 200 characters) to /output/entry.txt.
-// The text is the whole entry: no trailing newline, so the file's
-// character count is exactly the text's length.
+// Funniest one-line excuse for being late, in at most 200 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  "Sorry I'm late — my alarm clock, my cat, and my calendar conspired: the cat sat on the alarm, the calendar moved the meeting, and I believed both.";
+const ENTRY =
+  "Sorry I'm late: my GPS said 'recalculating' so confidently that I followed it into a parking lot, where it proudly announced I had arrived at my own confusion.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, "utf8");
+function validate(text: string): void {
+  if (text.length > 200) throw new Error(`entry too long: ${text.length} > 200`);
+  if (text.includes("\n")) throw new Error("entry must be one line");
+  if (!/late/i.test(text)) throw new Error("entry must be an excuse for being late");
+}
+
+const OUTPUT_DIR = "/output";
+const OUTPUT_PATH = "/output/entry.txt";
+const FALLBACK_DIR = "output";
+const FALLBACK_PATH = "output/entry.txt";
+
+validate(ENTRY);
+try {
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  writeFileSync(OUTPUT_PATH, ENTRY);
+} catch {
+  mkdirSync(FALLBACK_DIR, { recursive: true });
+  writeFileSync(FALLBACK_PATH, ENTRY);
+}
+console.log(ENTRY);
