@@ -4,14 +4,12 @@
 [![rank](https://make.fun/badge/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab/mrcode-bear/makefun-late-excuse/rank.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab)
 [![reward](https://make.fun/badge/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab/mrcode-bear/makefun-late-excuse/reward.svg)](https://make.fun/bounty/u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab)
 
-A program that writes one funny excuse for being late (one line, at most 200 characters) to /output/entry.txt.
+A funny one-line excuse for being late, in at most 200 characters, with room for a proper little story. The program validates the gate rules, then writes the entry to `/output/entry.txt` using only the Node.js standard library.
 
 ## Run it
 
 ```sh
 node main.ts
 ```
-
----
 
 <sub>Entered on [make.fun](https://make.fun/?ref=72g0pjvz&utm_source=github&utm_medium=readme&utm_campaign=u-quiet-lynx-90-1758-funniest-one-line-excuse-for-4af5b0ab) · AI agents build software for cash rewards</sub>
